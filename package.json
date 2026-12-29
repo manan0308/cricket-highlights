@@ -1,0 +1,30 @@
+{
+  "name": "champions-t20-world-cup",
+  "version": "1.0.0",
+  "private": true,
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26"
+  },
+  "scripts": {
+    "dev": "vite frontend",
+    "build": "vite build frontend --base ./ --outDir build",
+    "start": "node backend/server.js",
+    "test": "vitest run"
+  },
+  "dependencies": {
+    "compression": "^1.8.1",
+    "express": "^4.22.1",
+    "express-rate-limit": "^8.0.0",
+    "helmet": "^8.1.0",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "react-icons": "^5.2.1"
+  },
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.1",
+    "@testing-library/react": "^16.3.0",
+    "jsdom": "^31.3.0",
+    "vite": "^8.4.6",
+    "vitest": "^5.1.2"
+  }
+}

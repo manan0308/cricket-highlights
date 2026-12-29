@@ -1,0 +1,157 @@
+:root {
+  font-family: Inter, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+  color: #f9fbff;
+  background: #071932;
+  font-synthesis: none;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: radial-gradient(ellipse at 25% 10%, #114179 0%, transparent 63%);
+}
+main {
+  max-width: 1080px;
+  min-height: 100vh;
+  min-height: 100svh;
+  margin: 0 auto;
+  padding: 32px;
+  display: grid;
+  grid-template-columns: minmax(320px, 430px) minmax(340px, 1fr);
+  grid-template-areas: 'viewer title' 'viewer controls' 'viewer footer';
+  grid-template-rows: auto auto auto;
+  align-content: center;
+  align-items: center;
+  gap: 32px clamp(36px, 7vw, 100px);
+}
+header { grid-area: title; align-self: end; }
+.label {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  text-transform: uppercase;
+  letter-spacing: .15em;
+  font-size: 12px;
+  font-weight: 700;
+}
+.flag {
+  display: inline-block;
+  width: 27px;
+  height: 18px;
+  background: linear-gradient(#ffa753 33%, #fff 33% 66%, #39c477 66%);
+  border-radius: 2px;
+}
+h1 {
+  font-size: clamp(50px, 6.5vw, 85px);
+  letter-spacing: -.065em;
+  line-height: .98;
+  margin: 28px 0 15px;
+}
+em { display: block; color: #ffb668; font-style: normal; }
+p { margin: 0; color: #c8d9f2; line-height: 1.45; font-size: 17px; }
+
+.viewer {
+  grid-area: viewer;
+  justify-self: center;
+  width: min(100%, max(322px, 55svh));
+  height: clamp(490px, calc(100svh - 72px), 760px);
+  overflow: hidden;
+  border-radius: 22px;
+  background: #fff;
+  box-shadow: 0 22px 60px #0005;
+}
+button, a { color: inherit; }
+button, .original {
+  cursor: pointer;
+  border: 0;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: transparent;
+  font: inherit;
+  font-weight: 600;
+}
+button:disabled { cursor: default; opacity: .55; }
+a:hover { color: #ffce9a; }
+:focus-visible { outline: 3px solid #ffcc89; outline-offset: 3px; }
+svg { width: 20px; height: 20px; }
+iframe, .poster, .poster img { display: block; border: 0; width: 100%; height: 100%; }
+.poster { position: relative; background: #071932; }
+.poster:focus-visible { outline-offset: -5px; }
+.poster img { object-fit: cover; }
+.poster::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(transparent 45%, #03132fc4);
+}
+.poster span {
+  position: absolute;
+  bottom: 9%;
+  left: 50%;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  white-space: nowrap;
+  transform: translateX(-50%);
+  border-radius: 32px;
+  padding: 16px 24px;
+  background: white;
+  color: #071932;
+}
+.poster:hover span { background: #ffce9a; }
+
+.controls { grid-area: controls; max-width: 410px; width: 100%; }
+.filters, .actions { display: flex; gap: 12px; align-items: center; }
+.filters {
+  gap: 20px;
+  font-size: 14px;
+  color: #c8d9f2;
+  border-bottom: 1px solid #ffffff38;
+}
+.filters button { min-height: 44px; border-bottom: 2px solid transparent; }
+.filters [aria-pressed=true] { color: white; border-color: #ffb668; }
+.filters span { margin-left: auto; font-variant-numeric: tabular-nums; }
+.actions { margin: 18px 0 12px; }
+.actions button {
+  height: 52px;
+  min-width: 52px;
+  border-radius: 30px;
+  color: white;
+  background: #ffffff17;
+}
+.actions [aria-pressed=true] { color: #ffb668; }
+.actions .next { flex: 1; background: #ffb668; color: #071932; }
+.actions button:hover:enabled { background: #ffffff30; }
+.actions .next:hover:enabled { background: #ffcc94; }
+[role=status] { color: #ffd299; font-size: 14px; overflow-wrap: anywhere; }
+.original { font-size: 14px; min-height: 40px; text-underline-offset: 3px; }
+.original svg { width: 16px; }
+.controls p, footer { font-size: 13px; color: #b5c8e4; }
+footer { grid-area: footer; align-self: start; line-height: 1.75; }
+footer a { text-underline-offset: 3px; }
+
+@media (max-width: 800px) {
+  main {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    max-width: 464px;
+    gap: 12px;
+    padding: 20px 16px;
+  }
+  header, footer { width: 100%; text-align: center; }
+  .label { justify-content: center; font-size: 10px; }
+  .flag { width: 21px; height: 14px; }
+  h1 { font-size: clamp(26px, 8.6vw, 38px); margin: 8px 0 2px; }
+  em { display: inline; }
+  header p { display: none; }
+  .viewer { height: clamp(350px, calc(100svh - 320px), 650px); width: 100%; }
+  .controls { max-width: none; text-align: center; }
+  .actions { margin: 10px 0 2px; gap: 8px; }
+  .actions button { height: 46px; min-width: 46px; font-size: 14px; }
+  footer, .controls p { font-size: 12px; }
+}
