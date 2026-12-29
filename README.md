@@ -1,38 +1,46 @@
-# World Champions
+# World Champions · India’s 2024 T20 World Cup
 
-[Open the reel feed](https://www.mananagarwal.in/ai-tinkering/cricket/)
+**[Open the reel feed](https://www.mananagarwal.in/ai-tinkering/cricket/)** · [All apps](https://www.mananagarwal.in/apps/)
 
-A fan-made collection of 13 Instagram reels about India’s 2024 T20 World Cup win. Browse in a shuffled order, swipe left or right outside the player, save favourites in your browser, or share a link to a specific reel.
+I collected 13 Instagram reels about India’s World Cup win so I could revisit those moments without searching for each link. You can browse the photos, pick favourites and share an individual reel. The photos illustrate the collection and may differ from the video.
+
+## Try it
+
+1. **Browse.** Tap **Next reel**, swipe across a photo or use the left and right arrow keys. The feed shuffles after the first reel.
+2. **Watch.** Select **Watch reel** to enable Instagram’s player. **Hide player** returns to local photos. If a reel is unavailable, try **Open on Instagram** or skip ahead.
+3. **Keep or share.** Tap the heart to add or remove a favourite. **Saved** shows your list. The share button sends or copies a link like [this one](https://www.mananagarwal.in/ai-tinkering/cricket/?reel=13) that opens the same reel.
+
+While the player is open, use the buttons outside the frame to change reels. **Esc** hides the player when focus is on the surrounding page.
+
+## Privacy and availability
+
+- Browsing starts with photos served by this site. Choosing **Watch reel** contacts Instagram for that reel and subsequent reels until you hide the player or reload. Opening the original goes directly to Instagram. Instagram may require sign-in or remove a video.
+- **Saved** stores only reel IDs in this browser. Clearing site data removes them. If storage is blocked, changes last for the current page. The share link contains just the selected ID.
 
 ## Run locally
 
-Use a current Node.js 22, 24 or 26 release with npm. Run all commands at the repository root.
+Use Node.js 22.22.2+ on the 22.x line, 24.15+ on the 24.x line, or 26+, with npm.
 
 ```sh
 git clone https://github.com/manan0308/cricket-highlights.git
 cd cricket-highlights
 npm ci
-npm test
 npm run dev
 ```
 
-Open the local URL Vite prints. The test suite exercises navigation, saved reels, sharing, request-free initial rendering and the optional Node API. It uses a simulated DOM and a loopback server. It does not contact Instagram.
+Open the local address Vite prints. Run `npm test` from the repository root to check browsing, touch and keyboard controls, player consent, photo fallback, saved reels, sharing and the optional API. The tests use a simulated browser and a loopback server without contacting Instagram.
 
-## Publish the static site
+## Publish or extend
+
+Run `npm run build` and serve the **contents of `frontend/build/`** from a static directory such as `/ai-tinkering/cricket/`. Keep the trailing slash so relative paths resolve. If you set a Content Security Policy, allow `https://www.instagram.com` in `frame-src`.
+
+For the optional Node server, run `npm start` after building and open [127.0.0.1:5002](http://127.0.0.1:5002/). Set `HOST` or `PORT` to change the binding. The server exposes `/health`, `/api/video-count`, `/api/video` and `/api/video?videoId=13`. Requests under `/api` are limited to 100 per IP every 15 minutes. The static site reads the bundled catalogue directly.
+
+To add a reel, put a photo in [the image directory](frontend/public/images), then add a unique numeric ID, public Instagram shortcode and original filename to [the catalogue](frontend/src/reels.json). Keep the original as a fallback and create a smaller WebP alongside it with a current version of `cwebp`. Rebuild after changes.
 
 ```sh
-npm run build
+poster=frontend/public/images/photo.jpeg
+cwebp -mt -m 5 -q 76 -metadata none -resize 0 1100 -resize_mode down_only "$poster" -o "$poster.webp"
 ```
-
-Copy the **contents of `frontend/build/`** to a static web directory. The same build works at the domain root or under a path such as `/champions/`. Redirect requests missing the trailing slash to the directory URL. Assets use relative paths, and links like `/champions/?reel=13` open the requested reel. If the host sets Content Security Policy, allow frames from `https://www.instagram.com`.
-
-To serve the built site and the original JSON endpoints locally, run `npm start` after building and visit [localhost:5002](http://127.0.0.1:5002/). Optional `HOST` and `PORT` variables change the loopback binding. The Node server also exposes `/health`, `/api/video-count`, `/api/video` and `/api/video?videoId=13`. The static app does not require the server.
-
-## What loads and what gets saved
-
-- The posters are photos from the original project. They illustrate the collection and are not video previews.
-- **Watch reel** enables Instagram frames for the visit. Instagram hosts the videos, may require sign-in, and can disable or remove any embed. Use **Open on Instagram** or skip to another reel if one is unavailable.
-- Favourites stay in the current browser’s local storage. Share links contain a reel ID and no saved-list data.
-- Add entries to [the catalogue](frontend/src/reels.json) with a unique numeric ID, a public Instagram reel shortcode and a poster filename from [the image directory](frontend/public/images). Rebuild after changes.
 
 Curated by [Manan Agarwal](https://x.com/manan_0308). Credit for the photos and reels belongs to their respective creators.
